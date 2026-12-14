@@ -1,11 +1,11 @@
 import os
 from pathlib import Path
 
-LINE = "I caught my train and rode two stops past work because I was too sweaty to stand up."
+LINE = 'The barista wrote "Kevin" on my cup, so I waited for Kevin to claim it before I could leave.'
 
 
-def main():
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+def main() -> None:
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(LINE, encoding="utf-8")
 
